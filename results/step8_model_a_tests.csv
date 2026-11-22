@@ -1,0 +1,12 @@
+item,value
+"t-stat, momentum phi",8.133314446072925
+"t-stat, pull-back (x lag)",-3.114587093572237
+"t-stat, trend g",0.8092833687929968
+"Ljung-Box p, 4 lags (AR(2))",0.03475233850747735
+"Ljung-Box p, 13 lags (AR(2))",0.23644985639877583
+"Ljung-Box p, 52 lags (AR(2))",0.5763076326937958
+"Ljung-Box p, 4 lags (AR(1), no momentum)",5.328448925077855e-19
+"ADF stat, weekly (const + trend)",-3.4576313893146473
+"ADF p, weekly",0.044150774536444455
+"ADF 5% critical value, weekly",-3.4145181252526546
+"ADF p, monthly",0.1510803060549601

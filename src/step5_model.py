@@ -96,12 +96,20 @@ def car_terms(x, P, gas, elec, months):
     else:
         cpm = np.maximum(gas - P["fuel_relief"], 0) / P[x]["mpg"] + P[x]["maint"]
         charge = np.zeros(T)
+    up_front = 0.0
     if x == "keep_gas":
+        # base: the driver already owns the gas car. New-driver case: buy an equivalent gas car,
+        # financed like the other cars ("gas_buy_mode" = "loan") or paid in cash.
         pay = 0.0
+        if P.get("gas_buy", 0) > 0:
+            if P.get("gas_buy_mode", "loan") == "loan":
+                pay = loan_payment(P["gas_buy"], P["apr"], P["term"])
+            else:
+                up_front = P["gas_buy"]
     else:
         pay = loan_payment(P[x]["price"] - P["trade_in"] - (P["rebate"] if x == "ev" else 0), P["apr"], P["term"])
     ins = P[x]["insurance"] / 12
-    fixed = T * (pay + ins) - P[x]["resale"]
+    fixed = T * (pay + ins) + up_front - P[x]["resale"]
     return cpm, charge, fixed, pay + ins
 
 

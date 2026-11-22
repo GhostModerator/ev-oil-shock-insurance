@@ -1,0 +1,76 @@
+1. Model A: lag order, terms, unit root
+ lagged_changes level_model      AIC      BIC  t_last_lag
+              0       AR(1) -4589.56 -4574.62         NaN
+              1       AR(2) -4651.98 -4632.07        8.13
+              2       AR(3) -4656.70 -4631.81        2.59
+              3       AR(4) -4656.06 -4626.19        1.16
+              4       AR(5) -4654.45 -4619.60       -0.62
+              5       AR(6) -4652.86 -4613.03       -0.64
+              6       AR(7) -4651.94 -4607.14       -1.04
+                                    item  value
+                    t-stat, momentum phi  8.133
+               t-stat, pull-back (x lag) -3.115
+                         t-stat, trend g  0.809
+             Ljung-Box p, 4 lags (AR(2))  0.035
+            Ljung-Box p, 13 lags (AR(2))  0.236
+            Ljung-Box p, 52 lags (AR(2))  0.576
+Ljung-Box p, 4 lags (AR(1), no momentum)  0.000
+        ADF stat, weekly (const + trend) -3.458
+                           ADF p, weekly  0.044
+           ADF 5% critical value, weekly -3.415
+                          ADF p, monthly  0.151
+
+2. Model B: calm vs crisis coefficients
+                                item  value
+                       crisis months 25.000
+Chow F (calm vs crisis coefficients)  0.533
+                              Chow p  0.660
+                    crisis t-stat, a  1.058
+                    crisis t-stat, b -1.345
+                      calm t-stat, b -3.233
+  calm t-stat, second lag (if added) -1.317
+           calm Ljung-Box p, 12 lags  0.836
+
+3. Long high-price spells, 2005-2025 vs simulated
+ threshold_above_trend model  hist_share_months  sim_share_median  hist_longest_spell  sim_longest_median  p_sim_longest_ge_hist
+                  0.15     A              0.298             0.236                  23                20.0                  0.416
+                  0.15     B              0.298             0.258                  23                18.0                  0.332
+                  0.20     A              0.198             0.167                  11                15.0                  0.726
+                  0.20     B              0.198             0.179                  11                14.0                  0.716
+
+4. Robustness of Model A (full pipeline)
+  Model A as used: AR(2) + trend: 4-yr avg gas mean $3.55, p90 $4.14
+  AR(3) + trend: 4-yr avg gas mean $3.56, p90 $4.14
+  AR(2), no trend: 4-yr avg gas mean $3.28, p90 $3.86
+                          case      type best_lam0 best_lam1  hybrid_gain_mean  hybrid_cvar_reduction  ev_vs_hybrid_mean  avg_gas
+Model A as used: AR(2) + trend full_time    hybrid    hybrid           16859.0                16239.0           -29693.0      4.0
+Model A as used: AR(2) + trend     heavy    hybrid    hybrid           13227.0                11676.0           -25894.0      4.0
+Model A as used: AR(2) + trend     light  keep_gas  keep_gas           -7050.0                -7451.0            -6170.0      4.0
+Model A as used: AR(2) + trend   regular    hybrid    hybrid            1587.0                  297.0           -14007.0      4.0
+                 AR(3) + trend full_time    hybrid    hybrid           16890.0                15782.0           -29646.0      4.0
+                 AR(3) + trend     heavy    hybrid    hybrid           13243.0                11301.0           -25847.0      4.0
+                 AR(3) + trend     light  keep_gas  keep_gas           -7051.0                -7473.0            -6166.0      4.0
+                 AR(3) + trend   regular    hybrid    hybrid            1593.0                  163.0           -13987.0      4.0
+               AR(2), no trend full_time    hybrid    hybrid           15915.0                15430.0           -30591.0      3.0
+               AR(2), no trend     heavy    hybrid    hybrid           12495.0                11110.0           -26686.0      3.0
+               AR(2), no trend     light  keep_gas  keep_gas           -7084.0                -7453.0            -6233.0      3.0
+               AR(2), no trend   regular    hybrid    hybrid            1306.0                  206.0           -14341.0      3.0
+
+5. New driver with no car
+                          case      type best_lam0 best_lam1  hybrid_gain_mean  hybrid_cvar_reduction  ev_vs_hybrid_mean
+         owns a gas car (base) full_time    hybrid    hybrid           16867.0                16249.0           -29679.0
+         owns a gas car (base)     heavy    hybrid    hybrid           13233.0                11683.0           -25882.0
+         owns a gas car (base)     light  keep_gas  keep_gas           -7050.0                -7451.0            -6169.0
+         owns a gas car (base)   regular    hybrid    hybrid            1589.0                  302.0           -14002.0
+new driver, $13k gas car, loan full_time    hybrid    hybrid           17260.0                17133.0           -30476.0
+new driver, $13k gas car, loan     heavy    hybrid    hybrid           13615.0                12796.0           -26345.0
+new driver, $13k gas car, loan     light  keep_gas  keep_gas           -7471.0                -7610.0            -6169.0
+new driver, $13k gas car, loan   regular    hybrid    hybrid            1572.0                  454.0           -15075.0
+ new driver, $8k gas car, loan full_time    hybrid    hybrid           11105.0                10589.0           -30476.0
+ new driver, $8k gas car, loan     heavy    hybrid    hybrid            7486.0                 6296.0           -26345.0
+ new driver, $8k gas car, loan     light  keep_gas  keep_gas          -14313.0               -14452.0            -6169.0
+ new driver, $8k gas car, loan   regular  keep_gas  keep_gas           -4580.0                -6078.0           -15075.0
+ new driver, $8k gas car, cash full_time    hybrid    hybrid            9300.0                 8196.0           -30476.0
+ new driver, $8k gas car, cash     heavy    hybrid    hybrid            5729.0                 3967.0           -26345.0
+ new driver, $8k gas car, cash     light  keep_gas  keep_gas          -16839.0               -17240.0            -6169.0
+ new driver, $8k gas car, cash   regular  keep_gas  keep_gas           -6404.0                -8490.0           -15075.0

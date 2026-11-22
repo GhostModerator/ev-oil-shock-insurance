@@ -1,0 +1,17 @@
+case,type,best_lam0,best_lam1,hybrid_gain_mean,hybrid_cvar_reduction,ev_vs_hybrid_mean
+owns a gas car (base),full_time,hybrid,hybrid,16866.500092015725,16249.235307150839,-29678.87312676767
+owns a gas car (base),heavy,hybrid,hybrid,13233.047637855456,11683.029803710491,-25882.254363367603
+owns a gas car (base),light,keep_gas,keep_gas,-7049.611714418879,-7450.502530180056,-6168.654603493909
+owns a gas car (base),regular,hybrid,hybrid,1589.1681998196332,302.16631456855066,-14001.625529989604
+"new driver, $13k gas car, loan",full_time,hybrid,hybrid,17260.25688699944,17133.42125348667,-30475.632302270464
+"new driver, $13k gas car, loan",heavy,hybrid,hybrid,13615.361360242048,12795.693382503167,-26345.002552685623
+"new driver, $13k gas car, loan",light,keep_gas,keep_gas,-7471.190338090186,-7610.381105736567,-6168.654603493898
+"new driver, $13k gas car, loan",regular,hybrid,hybrid,1572.426362241633,454.3128763964087,-15075.122760078175
+"new driver, $8k gas car, loan",full_time,hybrid,hybrid,11104.833482151043,10589.264024024047,-30475.632302270464
+"new driver, $8k gas car, loan",heavy,hybrid,hybrid,7486.135836949838,6296.41921542901,-26345.002552685623
+"new driver, $8k gas car, loan",light,keep_gas,keep_gas,-14313.2811165001,-14452.471884146486,-6168.654603493898
+"new driver, $8k gas car, loan",regular,keep_gas,keep_gas,-4580.030981983782,-6078.443064744944,-15075.122760078175
+"new driver, $8k gas car, cash",full_time,hybrid,hybrid,9299.591883204313,8195.574582537272,-30475.632302270464
+"new driver, $8k gas car, cash",heavy,hybrid,hybrid,5729.41834202673,3967.277590792264,-26345.002552685623
+"new driver, $8k gas car, cash",light,keep_gas,keep_gas,-16839.047738284666,-17239.93855404584,-6168.654603493898
+"new driver, $8k gas car, cash",regular,keep_gas,keep_gas,-6404.427973762715,-8489.541201205566,-15075.122760078175

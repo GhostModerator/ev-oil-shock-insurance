@@ -1,0 +1,9 @@
+item,value
+crisis months,25.0
+Chow F (calm vs crisis coefficients),0.532935054681075
+Chow p,0.6601065314406833
+"crisis t-stat, a",1.057934197065103
+"crisis t-stat, b",-1.3452246455254921
+"calm t-stat, b",-3.2334601387731414
+"calm t-stat, second lag (if added)",-1.3174183392216634
+"calm Ljung-Box p, 12 lags",0.8357451189080047
